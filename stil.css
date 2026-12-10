@@ -1,0 +1,164 @@
+:root {
+  --ton: 47;
+  --ana: hsl(var(--ton) 60% 35%);
+  --ana-acik: hsl(var(--ton) 60% 95%);
+  --arka-plan: #f8fafc;
+  --metin: #1e293b;
+  --kenarlik: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--arka-plan);
+  color: var(--metin);
+  line-height: 1.6;
+}
+
+/* Üst Bilgi ve Navigasyon */
+header {
+  background-color: var(--ana);
+  color: white;
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+header h1 {
+  font-size: 1.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 1.5rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Ana İçerik */
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+section h2 {
+  color: var(--ana);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--ana-acik);
+  padding-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#liste-sayisi {
+  font-size: 0.95rem;
+  background-color: var(--ana-acik);
+  color: var(--ana);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* ADIM 4: Duyarlı İlan Izgarası (375px tek sütun, 1200px çok sütun) */
+#ilanlar {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+#ilanlar li {
+  background: white;
+  border: 1px solid var(--kenarlik);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Butonlar */
+button {
+  background-color: var(--ana);
+  color: white;
+  border: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Başvuru Formu */
+#basvuru {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--kenarlik);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+}
+
+#basvuru div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+#basvuru div:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+select {
+  padding: 0.6rem;
+  border: 1px solid var(--kenarlik);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+#durum,
+#basvuru-ileti {
+  font-weight: 600;
+  color: var(--ana);
+  margin-top: 0.5rem;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
