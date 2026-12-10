@@ -23,7 +23,17 @@
     <section id="ilanlar-bolumu">
       <h2>Güncel İlanlar <span id="liste-sayisi">Başvuracaklarım: 0</span></h2>
       
-      <!-- 6. Adımda buraya süzgeç ve arama kutuları gelecek -->
+      <div class="filtreler">
+        <select id="alan" aria-label="Alana göre süz">
+          <option value="">Tüm alanlar</option>
+          <option value="on-yuz">Ön yüz</option>
+          <option value="arka-uc">Arka uç</option>
+          <option value="veri">Veri</option>
+          <option value="sistem">Sistem</option>
+        </select>
+
+        <input type="search" id="arama" placeholder="Pozisyon veya firma ara..." aria-label="İlanlarda ara">
+      </div>
       
       <p id="durum" role="status"></p>
       <ul id="ilanlar"></ul>

@@ -162,3 +162,4 @@ footer {
   color: #64748b;
   font-size: 0.9rem;
 }
+.filtreler { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
