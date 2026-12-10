@@ -1,4 +1,5 @@
-// app.js: ilanlar.json dosyasını okur, süzer, favorilere ekler ve kart olarak basar.
+// app.js: ilanlar.json dosyasını veri.js modülüyle okur, süzer, favorilere ekler ve basar.
+import { ilanlariGetir } from "./veri.js";
 
 const ADRES = "ilanlar.json";
 const ANAHTAR = "basvuracaklarim";
@@ -9,7 +10,6 @@ const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", si
 let ilanlar = [];
 let secilenler = listeyiOku();
 
-// localStorage'dan kayıtlı ID dizisini okur (bozuk veri varsa boş dizi döner)
 function listeyiOku() {
   try {
     const kayitli = JSON.parse(localStorage.getItem(ANAHTAR));
@@ -19,7 +19,6 @@ function listeyiOku() {
   }
 }
 
-// Güncel listeyi localStorage'a yazar ve sayacı günceller
 function listeyiKaydet() {
   localStorage.setItem(ANAHTAR, JSON.stringify(secilenler));
   sayaciGuncelle();
@@ -29,13 +28,11 @@ function sayaciGuncelle() {
   $("#liste-sayisi").textContent = `Başvuracaklarım: ${secilenler.length}`;
 }
 
-// Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
   $("#durum").textContent = mesaj;
 }
 
-// Bir ilan nesnesinden bir kart (<li>) üretir.
 function kart(ilan) {
   const li = document.createElement("li");
   li.className = "kart";
@@ -64,14 +61,12 @@ function kart(ilan) {
   return li;
 }
 
-// Verilen listeyi #ilanlar içine çizer ve durumu günceller.
 function ciz(liste) {
   $("#ilanlar").replaceChildren(...liste.map(kart));
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
 }
 
-// Seçili alan ve arama metnine göre ilanları süzer
 function suzVeCiz() {
   const seciliAlan = $("#alan").value;
   const aranan = $("#arama").value.trim().toLocaleLowerCase("tr-TR");
@@ -88,7 +83,6 @@ function suzVeCiz() {
   ciz(suzulen);
 }
 
-// Olay delegasyonu: #ilanlar içindeki "Listeme ekle / çıkar" butonlarını yakalar
 $("#ilanlar").addEventListener("click", (olay) => {
   const dugme = olay.target.closest("button.basvur");
   if (!dugme) return;
@@ -106,7 +100,6 @@ $("#ilanlar").addEventListener("click", (olay) => {
   suzVeCiz();
 });
 
-// Süzgeç ve arama dinleyicileri
 $("#alan").addEventListener("change", suzVeCiz);
 $("#arama").addEventListener("input", suzVeCiz);
 
@@ -114,13 +107,7 @@ async function baslat() {
   sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-
-    if (!yanit.ok) {
-      throw new Error("HTTP " + yanit.status);
-    }
-
-    ilanlar = await yanit.json();
+    ilanlar = await ilanlariGetir(ADRES);
     suzVeCiz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
